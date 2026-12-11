@@ -1,0 +1,13 @@
+# Build artifacts
+*.exe
+*.o
+*.obj
+*.pdb
+
+# Generated runtime files (wedding-management)
+Davetliler.txt
+Masalar.txt
+Dugunler.txt
+Ucret.txt
+temp.txt
+gozukmeyen.txt

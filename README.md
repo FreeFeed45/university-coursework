@@ -2,6 +2,13 @@
 
 Üniversite derslerim boyunca yaptığım ödevler ve projeler.
 
+## 1. Sınıf - 1. Dönem
+
+### [Programlamaya Giriş (Intro to Programming)](./intro-to-programming)
+- **1. Ödev:** [Öğrenci Not ve İstatistik Hesaplayıcı](./intro-to-programming/student-grade-calculator)
+- **2. Ödev:** [2B/3B Geometri ve Çarpışma Testi](./intro-to-programming/geometry-collision)
+- **Proje:** [Düğün ve Davetli Yönetim Sistemi](./intro-to-programming/wedding-management)
+
 ## 2. Sınıf - 1. Dönem
 
 ### [Veri Yapıları (Data Structures)](./data-structures)
