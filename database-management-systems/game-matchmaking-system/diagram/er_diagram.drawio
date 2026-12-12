@@ -1,0 +1,655 @@
+<mxfile host="app.diagrams.net" modified="2026-12-12T16:40:00.000Z" agent="draw.io" version="24.7.17">
+  <diagram id="lol-matchmaking-er" name="ER Diyagrami (Crow's Foot + Kalitim)">
+    <mxGraphModel dx="1950" dy="1460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="1450" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- EDGES FIRST (so orthogonal lines never draw over opaque white entity cards) -->
+        <mxCell id="e_reg_players" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="t_regions" target="t_players">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_players" value="primary / secondary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" parent="1" source="t_roles" target="t_players">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_role_champs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_roles" target="t_champions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rank_players" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=1;exitY=0.3;entryX=0;entryY=0.85;" edge="1" parent="1" source="t_ranks" target="t_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="345" y="727" />
+              <mxPoint x="345" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_players_penalties" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b85450;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_players" target="t_penalties">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_players_parties" value="leader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#3d7a3d;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.92;entryX=0;entryY=0.35;" edge="1" parent="1" source="t_players" target="t_parties">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="386" />
+              <mxPoint x="370" y="845" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_parties_pm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;startSize=8;endSize=8;strokeColor=#3d7a3d;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_parties" target="t_party_members">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_players_pm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#3d7a3d;exitX=0;exitY=0.97;entryX=0;entryY=0.5;" edge="1" parent="1" source="t_players" target="t_party_members">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="405" />
+              <mxPoint x="390" y="1085" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_players_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#6a3d9a;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="t_players" target="t_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_parties_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#6a3d9a;exitX=1;exitY=0.25;entryX=0;entryY=0.8;" edge="1" parent="1" source="t_parties" target="t_queue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="829" />
+              <mxPoint x="745" y="301" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reg_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_regions" target="t_queue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="15" />
+              <mxPoint x="985" y="15" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_role_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=1;exitY=0.8;entryX=0;entryY=0.6;" edge="1" parent="1" source="t_roles" target="t_queue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="345" />
+              <mxPoint x="320" y="425" />
+              <mxPoint x="770" y="425" />
+              <mxPoint x="770" y="236" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_players_mp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#3d7a3d;exitX=1;exitY=0.7;entryX=0;entryY=0.25;" edge="1" parent="1" source="t_players" target="t_match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="303" />
+              <mxPoint x="795" y="522" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_champs_mp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" parent="1" source="t_champions" target="t_match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="518" />
+              <mxPoint x="310" y="755" />
+              <mxPoint x="795" y="755" />
+              <mxPoint x="795" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_roles_mp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=1;exitY=0.9;entryX=0;entryY=0.45;" edge="1" parent="1" source="t_roles" target="t_match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="355" />
+              <mxPoint x="330" y="432" />
+              <mxPoint x="780" y="432" />
+              <mxPoint x="780" y="587" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_matches_mp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;startSize=8;endSize=8;strokeColor=#6a3d9a;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="t_matches" target="t_match_players">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_maps_matches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" edge="1" parent="1" source="t_maps" target="t_matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="985" />
+              <mxPoint x="760" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reg_matches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=0;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="t_regions" target="t_matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="118" />
+              <mxPoint x="16" y="1125" />
+              <mxPoint x="775" y="1125" />
+              <mxPoint x="775" y="915" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_matches_mh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b85450;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_matches" target="t_mmr_history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_players_mh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b85450;exitX=1;exitY=0.85;entryX=0;entryY=0.35;" edge="1" parent="1" source="t_players" target="t_mmr_history">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="360" />
+              <mxPoint x="720" y="1239" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ranks_mh" value="old / new rank" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.75;" edge="1" parent="1" source="t_ranks" target="t_mmr_history">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="885" />
+              <mxPoint x="325" y="885" />
+              <mxPoint x="325" y="1330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_gm_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b38600;exitX=0;exitY=0.25;entryX=1;entryY=0.5;" edge="1" parent="1" source="t_game_modes" target="t_queue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="283" />
+              <mxPoint x="1220" y="203" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gm_matches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b38600;exitX=0;exitY=0.6;entryX=1;entryY=0.35;" edge="1" parent="1" source="t_game_modes" target="t_matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="370" />
+              <mxPoint x="1200" y="928" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gm_parties" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#b38600;exitX=0;exitY=0.8;entryX=1;entryY=0.65;" edge="1" parent="1" source="t_game_modes" target="t_parties">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="420" />
+              <mxPoint x="1180" y="805" />
+              <mxPoint x="760" y="805" />
+              <mxPoint x="760" y="891" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_maps_gm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=7;html=1;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=8;endSize=8;strokeColor=#2f5597;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_maps" target="t_game_modes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="1420" />
+              <mxPoint x="1910" y="1420" />
+              <mxPoint x="1910" y="170" />
+              <mxPoint x="1568" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- INHERITANCE EDGES -->
+        <mxCell id="e_inh_top" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;strokeWidth=2.5;strokeColor=#b38600;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t_game_modes" target="inh_circle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inh_ranked" value="RANKED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=0;startArrow=none;html=1;strokeWidth=2;strokeColor=#b38600;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="inh_circle" target="t_ranked_modes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inh_casual" value="CASUAL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=0;startArrow=none;html=1;strokeWidth=2;strokeColor=#b38600;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="inh_circle" target="t_casual_modes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 1. REGIONS -->
+        <mxCell id="t_regions" value="regions" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#2f5597;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regions_c1" value="PK  region_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_regions">
+          <mxGeometry y="28" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regions_c2" value="UQ  region_code : VARCHAR(10)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_regions">
+          <mxGeometry y="53" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regions_c3" value="      region_name : VARCHAR(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_regions">
+          <mxGeometry y="78" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regions_c4" value="      server_host : VARCHAR(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_regions">
+          <mxGeometry y="103" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regions_c5" value="      max_ping_ms : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_regions">
+          <mxGeometry y="128" width="240" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 2. ROLES -->
+        <mxCell id="t_roles" value="roles" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#2f5597;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="240" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="t_roles_c1" value="PK  role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_roles">
+          <mxGeometry y="28" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_roles_c2" value="UQ  role_code : VARCHAR(15)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_roles">
+          <mxGeometry y="54" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_roles_c3" value="      role_name : VARCHAR(30)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_roles">
+          <mxGeometry y="80" width="240" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- 3. CHAMPIONS -->
+        <mxCell id="t_champions" value="champions" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#2f5597;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="240" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="t_champions_c1" value="PK  champion_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_champions">
+          <mxGeometry y="28" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_champions_c2" value="UQ  champion_name : VARCHAR(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_champions">
+          <mxGeometry y="53" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_champions_c3" value="FK  default_role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_champions">
+          <mxGeometry y="78" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_champions_c4" value="      difficulty : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_champions">
+          <mxGeometry y="103" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_champions_c5" value="      is_enabled : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_champions">
+          <mxGeometry y="128" width="240" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 4. RANKS -->
+        <mxCell id="t_ranks" value="ranks" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#2f5597;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="240" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ranks_c1" value="PK  rank_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_ranks">
+          <mxGeometry y="28" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ranks_c2" value="UQ  rank_name : VARCHAR(30)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranks">
+          <mxGeometry y="53" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ranks_c3" value="      min_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranks">
+          <mxGeometry y="78" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ranks_c4" value="      max_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranks">
+          <mxGeometry y="103" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ranks_c5" value="UQ  rank_order : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranks">
+          <mxGeometry y="128" width="240" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 5. MAPS -->
+        <mxCell id="t_maps" value="maps" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#2f5597;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="920" width="240" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="t_maps_c1" value="PK  map_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_maps">
+          <mxGeometry y="28" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_maps_c2" value="UQ  map_name : VARCHAR(60)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_maps">
+          <mxGeometry y="53" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_maps_c3" value="      max_players : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_maps">
+          <mxGeometry y="78" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_maps_c4" value="      is_active : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_maps">
+          <mxGeometry y="103" width="240" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- 6. PLAYERS -->
+        <mxCell id="t_players" value="players" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#3d7a3d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="270" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c1" value="PK  player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="28" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c2" value="UQ  riot_id : VARCHAR(40)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="53" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c3" value="UQ  email : VARCHAR(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="78" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c4" value="FK  region_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="103" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c5" value="      account_level : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="128" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c6" value="      mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="153" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c7" value="FK  rank_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="178" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c8" value="      lp : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="203" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c9" value="FK  primary_role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="228" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c10" value="FK  secondary_role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="253" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c11" value="      total_games : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="278" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c12" value="      wins : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="303" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c13" value="      losses : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="328" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_players_c14" value="      created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_players">
+          <mxGeometry y="353" width="270" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 7. QUEUE_PENALTIES -->
+        <mxCell id="t_penalties" value="queue_penalties" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;swimlaneFillColor=#ffffff;strokeColor=#b85450;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="490" width="270" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c1" value="PK  penalty_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="28" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c2" value="FK  player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="53" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c3" value="      penalty_type : VARCHAR(20)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="78" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c4" value="      reason : VARCHAR(200)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="103" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c5" value="      lp_deduction : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="128" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c6" value="      starts_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="153" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c7" value="      expires_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="178" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_penalties_c8" value="      is_active : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_penalties">
+          <mxGeometry y="203" width="270" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 8. PARTIES -->
+        <mxCell id="t_parties" value="parties" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#3d7a3d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="790" width="270" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parties_c1" value="PK  party_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_parties">
+          <mxGeometry y="28" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parties_c2" value="FK  leader_player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_parties">
+          <mxGeometry y="53" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parties_c3" value="FK  mode_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_parties">
+          <mxGeometry y="78" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parties_c4" value="      status : VARCHAR(15)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_parties">
+          <mxGeometry y="103" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_parties_c5" value="      created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_parties">
+          <mxGeometry y="128" width="270" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- 9. PARTY_MEMBERS -->
+        <mxCell id="t_party_members" value="party_members" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#3d7a3d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1020" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pm_c1" value="PK,FK  party_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=7;html=1;" vertex="1" parent="t_party_members">
+          <mxGeometry y="28" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pm_c2" value="PK,FK  player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=7;html=1;" vertex="1" parent="t_party_members">
+          <mxGeometry y="53" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pm_c3" value="          is_ready : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_party_members">
+          <mxGeometry y="78" width="270" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pm_c4" value="          joined_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_party_members">
+          <mxGeometry y="103" width="270" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- 10. MATCHMAKING_QUEUE -->
+        <mxCell id="t_queue" value="matchmaking_queue" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;swimlaneFillColor=#ffffff;strokeColor=#6a3d9a;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="40" width="290" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c1" value="PK  queue_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="28" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c2" value="FK  player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="53" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c3" value="FK  party_id : INT (NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="78" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c4" value="FK  mode_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="103" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c5" value="FK  region_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="128" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c6" value="FK  primary_role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="153" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c7" value="FK  secondary_role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="178" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c8" value="      entry_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="203" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c9" value="      current_mmr_range : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="228" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c10" value="      allow_secondary_role : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="253" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c11" value="      entered_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="278" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_queue_c12" value="      status : VARCHAR(15)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_queue">
+          <mxGeometry y="303" width="290" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 11. MATCH_PLAYERS -->
+        <mxCell id="t_match_players" value="match_players" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;swimlaneFillColor=#ffffff;strokeColor=#6a3d9a;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="440" width="290" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c1" value="PK,FK  match_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=7;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="28" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c2" value="PK,FK  player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=7;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="53" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c3" value="          team_no : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="78" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c4" value="FK      assigned_role_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="103" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c5" value="FK      champion_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="128" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c6" value="          pre_match_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="153" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c7" value="          mmr_change : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="178" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c8" value="          lp_change : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="203" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c9" value="          kills : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="228" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c10" value="          deaths : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="253" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c11" value="          assists : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="278" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mp_c12" value="          queue_wait_sec : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_match_players">
+          <mxGeometry y="303" width="290" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 12. MATCHES -->
+        <mxCell id="t_matches" value="matches" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;swimlaneFillColor=#ffffff;strokeColor=#6a3d9a;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="840" width="290" height="253" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c1" value="PK  match_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="28" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c2" value="FK  mode_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="53" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c3" value="FK  map_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="78" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c4" value="FK  region_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="103" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c5" value="      avg_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="128" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c6" value="      winning_team : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="153" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c7" value="      status : VARCHAR(15)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="178" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c8" value="      started_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="203" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_matches_c9" value="      ended_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_matches">
+          <mxGeometry y="228" width="290" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 13. MMR_HISTORY -->
+        <mxCell id="t_mmr_history" value="mmr_history" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;swimlaneFillColor=#ffffff;strokeColor=#b85450;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1160" width="290" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c1" value="PK  history_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="28" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c2" value="FK  player_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="53" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c3" value="FK  match_id : INT (NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="78" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c4" value="      old_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="103" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c5" value="      new_mmr : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="128" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c6" value="FK  old_rank_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="153" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c7" value="FK  new_rank_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="178" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mh_c8" value="      changed_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_mmr_history">
+          <mxGeometry y="203" width="290" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 14. GAME_MODES (SUPERTYPE - KALITIM) -->
+        <mxCell id="t_game_modes" value="game_modes (Üst Varlık)" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#b38600;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="220" width="295" height="253" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c1" value="PK  mode_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="28" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c2" value="UQ  mode_name : VARCHAR(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="53" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c3" value="FK  map_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=2;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="78" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c4" value="      team_size : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="103" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c5" value="      mode_type : VARCHAR(10) [Discriminator]" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=1;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="128" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c6" value="      base_mmr_range : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="153" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c7" value="      expand_per_sec : NUMERIC(5,2)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="178" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c8" value="      max_mmr_range : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="203" width="295" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gm_c9" value="      uses_role_select : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_game_modes">
+          <mxGeometry y="228" width="295" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- INHERITANCE SYMBOL (Disjoint + Total) -->
+        <mxCell id="inh_circle" value="d" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;fontSize=15;fillColor=#fff2cc;strokeColor=#b38600;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1545" y="545" width="46" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_total_bar" value="" style="line;strokeWidth=2.5;html=1;strokeColor=#b38600;" vertex="1" parent="1">
+          <mxGeometry x="1548" y="512" width="40" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_label" value="Kalıtım (Disjoint / Total)" style="text;html=1;align=left;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#8a6d1d;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1605" y="505" width="165" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- 15. RANKED_MODES (SUBTYPE 1) -->
+        <mxCell id="t_ranked_modes" value="ranked_modes (Alt Varlık)" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#b38600;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="660" width="275" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rm_c1" value="PK,FK  mode_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=7;html=1;" vertex="1" parent="t_ranked_modes">
+          <mxGeometry y="28" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rm_c2" value="          min_account_level : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranked_modes">
+          <mxGeometry y="53" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rm_c3" value="          max_party_size : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranked_modes">
+          <mxGeometry y="78" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rm_c4" value="          max_rank_tier_diff : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranked_modes">
+          <mxGeometry y="103" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rm_c5" value="          base_lp_gain : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranked_modes">
+          <mxGeometry y="128" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rm_c6" value="          decay_days : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_ranked_modes">
+          <mxGeometry y="153" width="275" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 16. CASUAL_MODES (SUBTYPE 2) -->
+        <mxCell id="t_casual_modes" value="casual_modes (Alt Varlık)" style="swimlane;fontStyle=1;fontSize=13;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#b38600;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="660" width="275" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cm_c1" value="PK,FK  mode_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;fontStyle=7;html=1;" vertex="1" parent="t_casual_modes">
+          <mxGeometry y="28" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cm_c2" value="          allow_mirror_match : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_casual_modes">
+          <mxGeometry y="53" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cm_c3" value="          is_random_champion : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_casual_modes">
+          <mxGeometry y="78" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cm_c4" value="          allow_bot_fill : BOOLEAN" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_casual_modes">
+          <mxGeometry y="103" width="275" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cm_c5" value="          max_party_size : SMALLINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11.5;html=1;" vertex="1" parent="t_casual_modes">
+          <mxGeometry y="128" width="275" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- LEGEND BOX -->
+        <mxCell id="legend_box" value="Gösterim (Crow's Foot &amp; Kalıtım)" style="swimlane;fontStyle=1;fontSize=12;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;swimlaneFillColor=#ffffff;strokeColor=#666666;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="920" width="610" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_1" value="  PK : Birincil Anahtar (Primary Key)   |   FK : Yabancı Anahtar (Foreign Key)   |   UQ : Benzersiz (Unique)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=11.5;html=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="26" width="610" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_2" value="  Mavi: Referans Tablolar   |   Yeşil: Oyuncu &amp; Parti   |   Mor: Kuyruk &amp; Maç   |   Kırmızı: Ceza &amp; MMR Log" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=11.5;html=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="52" width="610" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_3" value="  Sarı (d): Ayrık ve Tam Kalıtım — Her oyun modu (game_modes) ya ranked_modes ya da casual_modes alt sınıfındadır." style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=11.5;html=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="78" width="610" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_4" value="  Crow's Foot Uçları:  || = Kesin 1 (1..1)   |   o| = Sıfır veya 1 (0..1)   |   |&lt; = 1 veya Çok (1..N)   |   o&lt; = 0 veya Çok (0..N)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=11.5;html=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="104" width="610" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_5" value="  Toplam Tablo Sayısı: 16   |   Veritabanı: game_matchmaking_db (PostgreSQL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=11.5;fontStyle=1;html=1;" vertex="1" parent="legend_box">
+          <mxGeometry y="130" width="610" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
